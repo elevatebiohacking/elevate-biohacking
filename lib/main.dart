@@ -15,10 +15,6 @@ class ElevateBiohackingApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: Colors.black,
         primaryColor: Colors.white,
-        colorScheme: const ColorScheme.dark(
-          primary: Colors.white,
-          secondary: Colors.white,
-        ),
       ),
       home: const MainScreen(),
     );
@@ -32,13 +28,13 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  int _currentIndex = 0;
+  int _currentIndex = 3; // Start on Tools
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('ELEVATE Biohacking')),
-      body: _buildCurrentPage(),
+      body: _buildPage(),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
@@ -57,110 +53,52 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  Widget _buildCurrentPage() {
+  Widget _buildPage() {
     switch (_currentIndex) {
-      case 0: return const HomePage();
-      case 1: return const ForumsPage();
-      case 2: return const ChatPage();
-      case 3: return const ToolsScreen();
-      case 4: return const ProfilePage();
-      default: return const SizedBox();
+      case 0:
+        return const HomePage();
+      case 1:
+        return const ForumsPage();
+      case 2:
+        return const ChatPage();
+      case 3:
+        return const ToolsScreen();
+      case 4:
+        return const ProfilePage();
+      default:
+        return const SizedBox();
     }
   }
 }
 
-// ==================== HOME ====================
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
   @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const Text('Good morning, Biohacker', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        const Text('Here is what is trending today', style: TextStyle(color: Colors.white70)),
-        const SizedBox(height: 24),
-        _postCard('New BPC-157 + TB-500 Protocol Results', '12h ago'),
-        _postCard('My 8 Week TRT Bloodwork Update', '1d ago'),
-        _postCard('NAD+ IV vs SubQ Discussion', '3h ago'),
-      ],
-    );
-  }
-
-  Widget _postCard(String title, String time) {
-    return Card(
-      color: Colors.grey[900],
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(title: Text(title), subtitle: Text(time)),
-    );
-  }
+  Widget build(BuildContext context) =>
+      const Center(child: Text('Home Feed\n\nTrending Protocols', style: TextStyle(fontSize: 24, color: Colors.white)));
 }
 
-// ==================== FORUMS ====================
 class ForumsPage extends StatelessWidget {
   const ForumsPage({super.key});
   @override
-  Widget build(BuildContext context) {
-    final forums = [
-      'Longevity & Anti-Aging',
-      'Peptides & SARMs',
-      'Anabolic Forum',
-      'Men\'s Bodybuilding',
-      'Women\'s Bodybuilding',
-      'Nootropics & Cognitive',
-      'Sleep Optimization',
-      'Exercise & Recovery',
-      'Nutrition & Supplements',
-      'Bloodwork & Testing',
-    ];
-
-    return GridView.builder(
-      padding: const EdgeInsets.all(16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 1.1,
-      ),
-      itemCount: forums.length,
-      itemBuilder: (context, index) {
-        return Card(
-          color: Colors.grey[900],
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.forum, size: 48, color: Colors.white),
-                const SizedBox(height: 12),
-                Text(forums[index], textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold)),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) =>
+      const Center(child: Text('Forums\n\nCommunities', style: TextStyle(fontSize: 24, color: Colors.white)));
 }
 
-// ==================== CHAT ====================
 class ChatPage extends StatelessWidget {
   const ChatPage({super.key});
   @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: const [
-        ListTile(leading: Icon(Icons.chat_bubble), title: Text('Peptide Protocol Sharing'), subtitle: Text('124 online')),
-        ListTile(leading: Icon(Icons.chat_bubble), title: Text('Anabolic & TRT Discussion'), subtitle: Text('89 online')),
-        ListTile(leading: Icon(Icons.chat_bubble), title: Text('Daily Check-in Room'), subtitle: Text('Live • 203 members')),
-      ],
-    );
-  }
+  Widget build(BuildContext context) =>
+      const Center(child: Text('Live Chat\n\nReal-time Discussions', style: TextStyle(fontSize: 24, color: Colors.white)));
 }
 
-// ==================== TOOLS SCREEN ====================
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+  @override
+  Widget build(BuildContext context) =>
+      const Center(child: Text('Profile\n\nYour Biohacking Hub', style: TextStyle(fontSize: 24, color: Colors.white)));
+}
+
 class ToolsScreen extends StatefulWidget {
   const ToolsScreen({super.key});
   @override
@@ -201,11 +139,12 @@ class _ToolsScreenState extends State<ToolsScreen> {
   }
 }
 
-// Calculators
 class PeptideReconstitutionCalculator extends StatefulWidget {
   const PeptideReconstitutionCalculator({super.key});
-  @override State createState() => _PeptideState();
+  @override
+  State<PeptideReconstitutionCalculator> createState() => _PeptideState();
 }
+
 class _PeptideState extends State<PeptideReconstitutionCalculator> {
   final vial = TextEditingController(text: '5');
   final water = TextEditingController(text: '2');
@@ -214,13 +153,73 @@ class _PeptideState extends State<PeptideReconstitutionCalculator> {
   double get conc => (double.tryParse(vial.text) ?? 0) * 1000 / (double.tryParse(water.text) ?? 1);
   double get units => (double.tryParse(dose.text) ?? 0) / (conc > 0 ? conc : 1) * 100;
 
-  @override Widget build(BuildContext context) => _buildUI('Peptide Reconstitution', conc, units, 'mcg/mL', [vial, water, dose]);
+  @override
+  void dispose() {
+    vial.dispose();
+    water.dispose();
+    dose.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Peptide Reconstitution', style: TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.bold)),
+          const Text('For educational purposes only. Not medical advice.', style: TextStyle(color: Colors.white70)),
+          const SizedBox(height: 24),
+          TextField(
+            controller: vial,
+            decoration: const InputDecoration(labelText: 'Vial Strength (mg)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: water,
+            decoration: const InputDecoration(labelText: 'Bacteriostatic Water (mL)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: dose,
+            decoration: const InputDecoration(labelText: 'Desired Dose (mcg)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 40),
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: Colors.grey[900],
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white, width: 1),
+            ),
+            child: Column(
+              children: [
+                Text('Concentration: ${conc.toStringAsFixed(0)} mcg/mL', style: const TextStyle(fontSize: 18, color: Colors.white)),
+                const SizedBox(height: 16),
+                Text('${units.toStringAsFixed(1)} units', style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: Colors.white)),
+                const Text('on U-100 Insulin Syringe', style: TextStyle(color: Colors.white70)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class HGHReconstitutionCalculator extends StatefulWidget {
   const HGHReconstitutionCalculator({super.key});
-  @override State createState() => _HGHState();
+  @override
+  State<HGHReconstitutionCalculator> createState() => _HGHState();
 }
+
 class _HGHState extends State<HGHReconstitutionCalculator> {
   final vial = TextEditingController(text: '10');
   final water = TextEditingController(text: '1');
@@ -229,13 +228,73 @@ class _HGHState extends State<HGHReconstitutionCalculator> {
   double get conc => (double.tryParse(vial.text) ?? 0) / (double.tryParse(water.text) ?? 1);
   double get units => (double.tryParse(dose.text) ?? 0) / (conc > 0 ? conc : 1) * 100;
 
-  @override Widget build(BuildContext context) => _buildUI('HGH Reconstitution', conc, units, 'IU/mL', [vial, water, dose]);
+  @override
+  void dispose() {
+    vial.dispose();
+    water.dispose();
+    dose.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('HGH Reconstitution', style: TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.bold)),
+          const Text('For educational purposes only. Not medical advice.', style: TextStyle(color: Colors.white70)),
+          const SizedBox(height: 24),
+          TextField(
+            controller: vial,
+            decoration: const InputDecoration(labelText: 'Vial (IU)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: water,
+            decoration: const InputDecoration(labelText: 'Bacteriostatic Water (mL)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: dose,
+            decoration: const InputDecoration(labelText: 'Desired Dose (IU)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 40),
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: Colors.grey[900],
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white, width: 1),
+            ),
+            child: Column(
+              children: [
+                Text('Concentration: ${conc.toStringAsFixed(2)} IU/mL', style: const TextStyle(fontSize: 18, color: Colors.white)),
+                const SizedBox(height: 16),
+                Text('${units.toStringAsFixed(1)} units', style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: Colors.white)),
+                const Text('on U-100 Insulin Syringe', style: TextStyle(color: Colors.white70)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class TRTInjectionCalculator extends StatefulWidget {
   const TRTInjectionCalculator({super.key});
-  @override State createState() => _TRTState();
+  @override
+  State<TRTInjectionCalculator> createState() => _TRTState();
 }
+
 class _TRTState extends State<TRTInjectionCalculator> {
   final weekly = TextEditingController(text: '120');
   final vialConc = TextEditingController(text: '200');
@@ -244,72 +303,61 @@ class _TRTState extends State<TRTInjectionCalculator> {
   double get volume => (double.tryParse(weekly.text) ?? 0) / (double.tryParse(freq.text) ?? 1) / (double.tryParse(vialConc.text) ?? 1);
   double get units => volume * 100;
 
-  @override Widget build(BuildContext context) => _buildUI('TRT Injection Volume', volume, units, 'mg/mL', [weekly, vialConc, freq]);
-}
+  @override
+  void dispose() {
+    weekly.dispose();
+    vialConc.dispose();
+    freq.dispose();
+    super.dispose();
+  }
 
-Widget _buildUI(String title, double value1, double value2, String unit, List<TextEditingController> controllers) {
-  return SingleChildScrollView(
-    padding: const EdgeInsets.all(24),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: const TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.bold)),
-        const Text('For educational purposes only. Not medical advice.', style: TextStyle(color: Colors.white70)),
-        const SizedBox(height: 32),
-        ...controllers.map((controller) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: TextField(
-            controller: controller,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              fillColor: Colors.grey[900],
-              filled: true,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            ),
-            style: const TextStyle(color: Colors.white),
-          ),
-        )),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: Colors.grey[900],
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white, width: 1),
-          ),
-          child: Column(
-            children: [
-              Text('Concentration: ${value1.toStringAsFixed(2)} $unit', style: const TextStyle(fontSize: 18, color: Colors.white)),
-              const SizedBox(height: 16),
-              Text('${value2.toStringAsFixed(1)} units', style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: Colors.white)),
-              const Text('on U-100 Insulin Syringe', style: TextStyle(color: Colors.white70)),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-// ==================== PROFILE ====================
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CircleAvatar(radius: 40, backgroundColor: Colors.grey),
+          const Text('TRT Injection Volume', style: TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.bold)),
+          const Text('For educational purposes only. Not medical advice.', style: TextStyle(color: Colors.white70)),
+          const SizedBox(height: 24),
+          TextField(
+            controller: weekly,
+            decoration: const InputDecoration(labelText: 'Weekly Dose (mg)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
           const SizedBox(height: 16),
-          const Text('Username', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-          const Text('member@elevate.bio', style: TextStyle(color: Colors.white70)),
-          const SizedBox(height: 32),
-          ListTile(title: const Text('Settings'), trailing: const Icon(Icons.arrow_forward)),
-          ListTile(title: const Text('Privacy'), trailing: const Icon(Icons.arrow_forward)),
-          ListTile(title: const Text('About'), trailing: const Icon(Icons.arrow_forward)),
-          ListTile(title: const Text('Logout'), trailing: const Icon(Icons.arrow_forward)),
+          TextField(
+            controller: vialConc,
+            decoration: const InputDecoration(labelText: 'Vial Concentration (mg/mL)'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: freq,
+            decoration: const InputDecoration(labelText: 'Injections per Week'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 40),
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: Colors.grey[900],
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white, width: 1),
+            ),
+            child: Column(
+              children: [
+                Text('Volume per Injection: ${volume.toStringAsFixed(2)} mL', style: const TextStyle(fontSize: 18, color: Colors.white)),
+                const SizedBox(height: 16),
+                Text('${units.toStringAsFixed(1)} units', style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: Colors.white)),
+                const Text('on U-100 Insulin Syringe', style: TextStyle(color: Colors.white70)),
+              ],
+            ),
+          ),
         ],
       ),
     );
